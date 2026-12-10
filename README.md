@@ -51,7 +51,7 @@ graph LR
     class Dot pending;
 ```
 
-実線は実装済みの接続、破線は未接続です。[SVG版](docs/architecture.svg)もあります。
+実線は実装済みの接続、破線は未接続です。
 
 ## 判定のしくみ
 
