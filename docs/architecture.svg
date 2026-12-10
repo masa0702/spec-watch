@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+<title id="title">Spec Watch 構成図</title>
+<desc id="desc">GitHubのdevに仕様・設計判断・検証コードを保存。ローカルとGitHub Actionsが同じ検証コードを使い、HTMLとJSONを生成する。Actionsの成果物は取得と照合を確認済み。Dotの定期取得と通知は未接続。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486581"/></marker></defs>
+<style>
+text{font-family:system-ui,'Hiragino Sans','Noto Sans CJK JP',sans-serif;fill:#152b42}.title{font-size:36px;font-weight:750}.eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;fill:#176660}.region{fill:#fff;stroke:#bacbd9;stroke-width:1.5}.future{fill:#f6f8fa;stroke:#8596a8;stroke-width:1.5;stroke-dasharray:7 5}.heading{font-size:20px;font-weight:700}.body{font-size:15px;fill:#334e68}.small{font-size:13px;fill:#486581}.link{fill:none;stroke:#486581;stroke-width:2;marker-end:url(#arr)}.dash{stroke-dasharray:7 5}
+</style>
+<rect width="1120" height="720" fill="#f1f6fa"/>
+<text class="eyebrow" x="48" y="45">ADVENT CALENDAR / SPEC WATCH</text>
+<text class="title" x="48" y="91">Spec Watch 構成図</text>
+<text class="body" x="48" y="122">対象：masa0702/spec-watch / dev　｜　架空の検索機能と計測データ</text>
+
+<rect class="region" x="48" y="153" width="1024" height="136" rx="14"/>
+<text class="heading" x="72" y="185">GitHub リポジトリ · dev</text>
+<path d="M72 202H1048" stroke="#d6e3ec"/>
+<text class="body" x="72" y="233">仕様・設計判断（ADR）</text>
+<text class="small" x="72" y="261">specification.json / decision.json</text>
+<text class="body" x="410" y="233">架空アプリ・テスト</text>
+<text class="small" x="410" y="261">demo_app.py / test_spec_watch.py</text>
+<text class="body" x="752" y="233">評価・成果物の照合</text>
+<text class="small" x="752" y="261">spec_watch.py / verify_handoff.py</text>
+
+<path class="link" d="M240 289V346"/>
+<text class="small" x="251" y="323">チェックアウト</text>
+<path class="link" d="M795 289V346"/>
+<text class="small" x="806" y="323">dev の push / 対象SHA</text>
+
+<rect class="region" x="48" y="346" width="455" height="111" rx="14"/>
+<text class="heading" x="72" y="378">ローカル実行</text>
+<text class="body" x="72" y="405">Python標準ライブラリで評価・デモ生成</text>
+<text class="small" x="72" y="431">ローカル出力：build/ 配下のHTMLとJSON</text>
+<rect class="region" x="570" y="346" width="502" height="111" rx="14"/>
+<text class="heading" x="594" y="378">GitHub Actions</text>
+<text class="body" x="594" y="405">同じ評価コードを実行 · テストと対象SHAを照合</text>
+<text class="small" x="594" y="431">成果物：spec-watch-evidence（HTML・判定JSON・証拠JSON）</text>
+
+<path class="link" d="M240 457V514"/>
+<path class="link" d="M763 457V485H427V514"/>
+<text class="small" x="497" y="480">成果物をダウンロード</text>
+<path class="link dash" d="M947 457V514"/>
+<text class="small" x="956" y="487">未接続</text>
+
+<rect class="region" x="48" y="514" width="455" height="107" rx="14"/>
+<text class="heading" x="72" y="547">閲覧者 · ブラウザ</text>
+<text class="body" x="72" y="575">HTMLで仕様完了率と設計見直しを別表示</text>
+<text class="small" x="72" y="600">判定の根拠は証拠JSONで確認</text>
+<rect class="future" x="570" y="514" width="502" height="107" rx="14"/>
+<text class="heading" x="594" y="547">Dot / Jack（未接続）</text>
+<text class="body" x="594" y="575">定期取得・前回結果の保存・差分の実通知</text>
+<text class="small" x="594" y="600">現状は架空シナリオで通知候補の判定まで検証済み</text>
+
+<path d="M49 663H87" stroke="#486581" stroke-width="2"/><text class="small" x="98" y="668">実装済み</text>
+<path d="M200 663H238" stroke="#486581" stroke-width="2" stroke-dasharray="7 5"/><text class="small" x="250" y="668">未接続</text>
+<text class="small" x="48" y="695">公開ホスティング、実サービスへの接続、定期通知は対象外。</text>
+</svg>
