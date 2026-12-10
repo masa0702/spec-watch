@@ -232,16 +232,7 @@ if __name__ == "__main__":
         out = ROOT / "build" / "current"
         prior = out / "report.json"
         metrics = os.environ.get("SPEC_WATCH_METRICS")
-        # Temporary notification test: fictional measurements, not production telemetry.
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        fixture_date = datetime.now(ZoneInfo("Asia/Tokyo")).date()
-        fictional = [
-            {"date": (fixture_date - timedelta(days=offset)).isoformat(),
-             "p95_ms": 410, "samples": 125, "cohort": read("decision.json")["cohort"]}
-            for offset in (2, 1, 0)
-        ]
-        generate_current(branch, out, json.loads(Path(metrics).read_text()) if metrics else fictional,
+        generate_current(branch, out, json.loads(Path(metrics).read_text()) if metrics else [],
                          json.loads(prior.read_text()) if prior.exists() else None)
     else:
         generate(branch, ROOT / "build")
