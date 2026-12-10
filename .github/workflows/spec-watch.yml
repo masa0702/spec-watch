@@ -13,20 +13,23 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - name: Bind the runner to the triggering dev commit
         run: |
           git switch -C dev "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Test and produce fictional demo evidence
+      - name: Test the comparison logic
+        run: python3 -m unittest -v test_spec_drift
+      - name: Compare the current spec with the implementation
+        env:
+          SPEC_WATCH_BASE: ${{ github.event.before }}
+        run: python3 spec_drift.py --branch dev --base "$SPEC_WATCH_BASE" --head "$GITHUB_SHA"
+      - name: Generate the historical demo separately
+        continue-on-error: true
         env:
           SPEC_WATCH_BRANCH: dev
-        run: |
-          python3 -m unittest -v
-          python3 spec_watch.py
-          SPEC_WATCH_CURRENT=1 python3 spec_watch.py
-          python3 verify_handoff.py --build build --sha "$GITHUB_SHA"
+        run: python3 spec_watch.py
       - name: Upload evidence and demo
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

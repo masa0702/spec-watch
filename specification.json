@@ -1,41 +1,56 @@
 {
-  "version": "demo-1",
+  "version": "demo-2",
   "requirements": [
     {
       "id": "SEARCH-01",
       "title": "キーワード検索",
       "expect": "タイトル内の語句に一致する結果のみ返す",
-      "test": "SEARCH-01"
+      "test": "SEARCH-01",
+      "expected": true,
+      "expect_digest": "d641392b8d5d68ac1e14ac6dd6ca435305ee0d749d252d845bae8a804f3bdfd5"
     },
     {
       "id": "SEARCH-02",
       "title": "検索結果が0件",
       "expect": "結果なしの案内を表示する",
-      "test": "SEARCH-02"
+      "test": "SEARCH-02",
+      "expected": true,
+      "expect_digest": "5416cb7a54734d77219322e84e05947fd757acd0623db8145941e7b85b1f91a2"
     },
     {
       "id": "SEARCH-03",
       "title": "無効な入力",
       "expect": "空白だけのクエリを拒否する",
-      "test": "SEARCH-03"
+      "test": "SEARCH-03",
+      "expected": true,
+      "expect_digest": "629d49a34dd2d1735da58a8e45a22747b8e61db241736a1d068a9811dc85cf39"
     },
     {
       "id": "SEARCH-04",
       "title": "ページ分割",
       "expect": "隣接ページの結果が重複しない",
-      "test": "SEARCH-04"
+      "test": "SEARCH-04",
+      "expected": true,
+      "expect_digest": "e13e760b59d20a266720a83381871d0f663af223536d1c3726cb1fc1f158f8a6"
     },
     {
       "id": "SEARCH-05",
       "title": "再試行",
       "expect": "一時エラー後に同じ検索を再試行できる",
-      "test": "SEARCH-05"
+      "test": "SEARCH-05",
+      "expected": true,
+      "expect_digest": "8a113b973cfcd05a226872817a45c8d1c85cf903863e941aac579fba3d64af1e"
     },
     {
       "id": "SEARCH-06",
       "title": "並び順",
       "expect": "結果をタイトルの昇順で返す",
-      "test": "SEARCH-06"
+      "test": "SEARCH-06",
+      "expected": [
+        "Amber atlas",
+        "Comet atlas"
+      ],
+      "expect_digest": "05907c220ecd53199a9d6e51aaec607af00634d64f0cc4a60f5d5a1d22ca100d"
     }
   ]
 }
