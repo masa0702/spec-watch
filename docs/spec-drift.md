@@ -32,3 +32,6 @@ GitHub Actionsは、対象pushの直前SHAと検証対象SHAのファイル差�
 ![差分チェックを導入したGitHub Actionsの実際の成功画面](drift-screenshots/actions-run.jpg)
 
 スクショは公開CIの成功画面です。今回は新しい判定で通知を実送信していないため、新しい通知画面はありません。
+
+
+実際のチャット通知と設定画面は[4ケースの実地試験](drift-four-cases.md)を参照。試験後の通常の定期監視はオンです（前の試験では停止していました）。

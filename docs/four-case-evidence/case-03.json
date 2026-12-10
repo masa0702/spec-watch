@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "target": {
+    "repository": "masa0702/spec-watch",
+    "branch": "dev",
+    "sha": "fc5d825312753384316bf3386bc115aa34417442"
+  },
+  "base": "6d5969189b15e5b059dcace58f065b648f109917",
+  "spec_blob": "e1087614e99be4db167e36a11f26859c5e108ecd",
+  "observed_at": "2026-12-10T16:23:31.069783+00:00",
+  "change_kind": "both",
+  "changed_paths": [
+    "demo_app.py",
+    "specification.json"
+  ],
+  "counts": {
+    "match": 6,
+    "mismatch": 0,
+    "unverified": 0
+  },
+  "requirements": [
+    {
+      "id": "SEARCH-01",
+      "probe": "SEARCH-01",
+      "expect": "タイトル内の語句に一致する結果のみ返す",
+      "expected": true,
+      "actual": true,
+      "status": "match"
+    },
+    {
+      "id": "SEARCH-02",
+      "probe": "SEARCH-02",
+      "expect": "結果なしの案内を表示する",
+      "expected": true,
+      "actual": true,
+      "status": "match"
+    },
+    {
+      "id": "SEARCH-03",
+      "probe": "SEARCH-03",
+      "expect": "空白だけのクエリを拒否する",
+      "expected": true,
+      "actual": true,
+      "status": "match"
+    },
+    {
+      "id": "SEARCH-04",
+      "probe": "SEARCH-04",
+      "expect": "隣接ページの結果が重複しない",
+      "expected": true,
+      "actual": true,
+      "status": "match"
+    },
+    {
+      "id": "SEARCH-05",
+      "probe": "SEARCH-05",
+      "expect": "一時エラー後に同じ検索を再試行できる",
+      "expected": true,
+      "actual": true,
+      "status": "match"
+    },
+    {
+      "id": "SEARCH-06",
+      "probe": "SEARCH-06",
+      "expect": "結果をタイトルの昇順で返す",
+      "expected": [
+        "Amber atlas",
+        "Comet atlas"
+      ],
+      "actual": [
+        "Amber atlas",
+        "Comet atlas"
+      ],
+      "status": "match"
+    }
+  ]
+}

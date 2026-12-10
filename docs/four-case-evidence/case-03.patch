@@ -1,0 +1,33 @@
+diff --git a/demo_app.py b/demo_app.py
+--- a/demo_app.py
++++ b/demo_app.py
+@@ -6,7 +6,7 @@ def search(query, page=0, *, ordered=True):
+         raise ValueError("検索語を入力してください")
+     hits = [item for item in ITEMS if query.strip().lower() in item.lower()]
+     if ordered:
+-        hits.sort(reverse=True)
++        hits.sort()
+     return hits[page * 2:page * 2 + 2]
+ 
+ def results_view(results, *, show_empty=True):
+diff --git a/specification.json b/specification.json
+--- a/specification.json
++++ b/specification.json
+@@ -14,7 +14,7 @@
+       "title": "検索結果が0件",
+       "expect": "結果なしの案内を表示する",
+       "test": "SEARCH-02",
+-      "expected": false,
++      "expected": true,
+       "expect_digest": "5416cb7a54734d77219322e84e05947fd757acd0623db8145941e7b85b1f91a2"
+     },
+     {
+@@ -47,7 +47,7 @@
+       "expect": "結果をタイトルの昇順で返す",
+       "test": "SEARCH-06",
+       "expected": [
+-        "Zebra atlas",
++        "Amber atlas",
+         "Comet atlas"
+       ],
+       "expect_digest": "05907c220ecd53199a9d6e51aaec607af00634d64f0cc4a60f5d5a1d22ca100d"

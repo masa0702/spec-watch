@@ -1,0 +1,12 @@
+diff --git a/demo_app.py b/demo_app.py
+--- a/demo_app.py
++++ b/demo_app.py
+@@ -6,7 +6,7 @@ def search(query, page=0, *, ordered=True):
+         raise ValueError("検索語を入力してください")
+     hits = [item for item in ITEMS if query.strip().lower() in item.lower()]
+     if ordered:
+-        hits.sort()
++        hits.sort(reverse=True)
+     return hits[page * 2:page * 2 + 2]
+ 
+ def results_view(results, *, show_empty=True):
