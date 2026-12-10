@@ -37,7 +37,7 @@ graph LR
     end
 
     Browser["閲覧者：仕様完了率と設計見直しをブラウザで確認"]
-    Dot["Dot / Jack：1時間ごとに照合・差分通知"]
+    Dot["Dot / Jack：定期照合・差分通知（停止中）"]
 
     Spec --- LocalRun
     Code --- LocalRun
@@ -57,7 +57,7 @@ graph LR
 
 - **仕様完了率**：現在のコミットと承認済みの仕様版に一致する証拠で合格した必須項目数 ÷ 必須項目数。未実行・不合格は分子に入れず、一致する証拠がなければ最新の完了率は未確認です。工数の消化率ではありません。
 - **設計判断**：架空の計測値を使い、1日100件以上の観測がある日で p95 応答時間が300msを3日連続で超えたら、見直し候補にします。
-- **自動化の範囲**：`dev` への push で GitHub Actions がテストとレポート生成を行います。Jackは1時間ごとに最新の検証結果を確認します。変化時のチャット通知は実地未検証です。実サービスや本番データは扱いません。
+- **自動化の範囲**：`dev` への push で GitHub Actions がテストとレポート生成を行います。Jackによる定期確認と差分通知を試作し、即時実行で通知1件・再確認0件を検証しました。定期確認は停止中です。実サービスや本番データは扱いません。
 
 ## ローカルで再現する
 
@@ -72,4 +72,4 @@ SPEC_WATCH_BRANCH=dev python3 spec_watch.py
 
 生成された `build/index.html` をブラウザで開きます。
 
-[設計書](DESIGN.md) · [GitHub ActionsとDotの設定](docs/dot-actions-setup.md) · [作業記録](WORKLOG.md)
+[設計書](DESIGN.md) · [GitHub ActionsとDotの設定](docs/dot-actions-setup.md) · [試験レポート](docs/notification-test.md) · [作業記録](WORKLOG.md)

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="515" viewBox="0 0 1040 515" role="img" aria-labelledby="t d">
+<title id="t">Spec Watchの通知試験</title><desc id="d">仕様完了率は100パーセントのまま、設計判断は計測不足から見直し候補へ。1回目は通知1件、同じ結果の2回目は0件。実際の通知本文を図に再掲したもので、スクリーンショットではありません。</desc>
+<style>text{font-family:system-ui,'Hiragino Sans','Noto Sans CJK JP',sans-serif;fill:#152c42}.k{font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#11665d}.h{font-size:37px;font-weight:750}.l{font-size:18px;font-weight:700}.v{font-size:26px;font-weight:750}.p{font-size:17px;fill:#344f64}.s{font-size:14px;fill:#486581}</style>
+<rect width="1040" height="515" rx="20" fill="#f1f6fa"/>
+<text class="k" x="42" y="45">SPEC WATCH · GITHUB ACTIONS ＃9 · 架空データ</text>
+<text class="h" x="42" y="99">設計の変化だけを、1回通知</text>
+<g fill="#fff" stroke="#c1d0dc"><rect x="42" y="130" width="456" height="104" rx="12"/><rect x="522" y="130" width="476" height="104" rx="12"/><rect x="42" y="262" width="956" height="140" rx="12"/></g>
+<text class="l" x="62" y="165">仕様完了率</text><text class="v" x="62" y="204">100% → 100%</text>
+<text class="l" x="542" y="165">設計判断</text><text class="v" x="542" y="204">計測不足 → 見直し候補</text>
+<text class="l" x="65" y="299">通知本文（再掲）</text>
+<text class="p" x="65" y="333">仕様完了率は100%のまま、設計判断が「計測不足」から</text>
+<text class="p" x="65" y="362">「見直し候補」に変わりました。</text>
+<text class="l" x="42" y="447">初回：1件　｜　同じ結果を再確認：0件</text>
+<text class="s" x="42" y="479">実際のメッセージの要点を再掲した図です。チャット画面のスクリーンショットではありません。</text>
+</svg>

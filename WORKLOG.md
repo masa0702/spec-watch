@@ -23,3 +23,5 @@
 - 1時間ごとの条件付き確認を設定。[設定・停止手順](docs/dot-actions-setup.md)を追加。変化時の実通知は未検証。
 
 - 通知の接続試験で、架空の計測値により「計測不足 → 見直し候補」へ変更し、[Actionsの結果](https://github.com/masa0702/spec-watch/actions/runs/48580353809)を根拠とするチャット通知の到達を確認。試験用の計測値はこのコミットで除去。
+
+- 通知の再確認で追加通知0件を確認。定期確認を停止し、[画像付き試験レポート](docs/notification-test.md)と[アドベントカレンダー仮原稿](docs/advent-draft.md)を保存。
