@@ -15,6 +15,44 @@
 | **計測不足** | データが足りない場合は正常と判定しない |
 | **旧コミットの結果** | 過去の合格を最新の完了率に流用しない |
 
+## 構成図
+
+```mermaid
+graph LR
+    subgraph Repo["GitHub リポジトリ（dev）"]
+        Spec["仕様・設計判断（ADR）"]
+        Code["架空アプリ・テスト・評価コード"]
+    end
+
+    subgraph Local["ローカル"]
+        LocalRun["Pythonで評価・レポート生成"]
+        Build["build/：HTML・判定JSON・証拠JSON"]
+        LocalRun --- Build
+    end
+
+    subgraph CI["GitHub Actions"]
+        CIRun["devのpushで検証・対象SHAを照合"]
+        Artifact["spec-watch-evidence：HTML・判定JSON・証拠JSON"]
+        CIRun --- Artifact
+    end
+
+    Browser["閲覧者：仕様完了率と設計見直しをブラウザで確認"]
+    Dot["Dot / Jack：定期取得・差分通知（未接続）"]
+
+    Spec --- LocalRun
+    Code --- LocalRun
+    Spec --- CIRun
+    Code --- CIRun
+    Build --- Browser
+    Artifact ---|ダウンロードして閲覧| Browser
+    Artifact -.- Dot
+
+    classDef pending fill:#f1f5f9,stroke:#64748b,color:#1e293b,stroke-dasharray:5 4;
+    class Dot pending;
+```
+
+実線は実装済みの接続、破線は未接続です。[SVG版](docs/architecture.svg)もあります。
+
 ## 判定のしくみ
 
 - **仕様完了率**：現在のコミットと承認済みの仕様版に一致する証拠で合格した必須項目数 ÷ 必須項目数。未実行・不合格は分子に入れず、一致する証拠がなければ最新の完了率は未確認です。工数の消化率ではありません。
