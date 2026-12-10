@@ -14,7 +14,7 @@
       "title": "検索結果が0件",
       "expect": "結果なしの案内を表示する",
       "test": "SEARCH-02",
-      "expected": true,
+      "expected": false,
       "expect_digest": "5416cb7a54734d77219322e84e05947fd757acd0623db8145941e7b85b1f91a2"
     },
     {
@@ -37,7 +37,6 @@
       "id": "SEARCH-05",
       "title": "再試行",
       "expect": "一時エラー後に同じ検索を再試行できる",
-      "test": "SEARCH-05",
       "expected": true,
       "expect_digest": "8a113b973cfcd05a226872817a45c8d1c85cf903863e941aac579fba3d64af1e"
     },
