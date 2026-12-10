@@ -25,3 +25,5 @@
 - 通知の接続試験で、架空の計測値により「計測不足 → 見直し候補」へ変更し、[Actionsの結果](https://github.com/masa0702/spec-watch/actions/runs/48580353809)を根拠とするチャット通知の到達を確認。試験用の計測値はこのコミットで除去。
 
 - 通知の再確認で追加通知0件を確認。定期確認を停止し、[画像付き試験レポート](docs/notification-test.md)と[アドベントカレンダー仮原稿](docs/advent-draft.md)を保存。
+
+- 通常通知を停止したまま再試験。実際のGitHub Actions画面を変更前・試験中・復元後の計3枚撮影。生成画像はリポジトリの現在のツリーから削除し、[手順と実測結果](docs/notification-test.md)に差し替え。
