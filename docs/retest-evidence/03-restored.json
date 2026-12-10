@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "case": "現チェックアウトの検証",
+  "mode": "demo_search_current_run",
+  "target": {
+    "repository": "masa0702/spec-watch",
+    "branch": "dev",
+    "sha": "e81f253ddd4fae1b8d89e018522bc33c11146a5b"
+  },
+  "as_of_date_jst": "2026-12-11",
+  "spec": {
+    "version": "demo-1",
+    "spec_hash": "f76c7e38fe6c4e806793243ff359d2834f48650e24e8e6b4f5194d3054a27a1a",
+    "evidence_matches": true,
+    "counts": {
+      "pass": 6,
+      "fail": 0,
+      "unverified": 0,
+      "unknown": 0
+    },
+    "total": 6,
+    "percent": 100.0,
+    "requirements": [
+      {
+        "id": "SEARCH-01",
+        "title": "キーワード検索",
+        "expect": "タイトル内の語句に一致する結果のみ返す",
+        "test": "SEARCH-01",
+        "status": "pass",
+        "actual": "一致する検索結果のみ取得",
+        "evidence": "evidence.json"
+      },
+      {
+        "id": "SEARCH-02",
+        "title": "検索結果が0件",
+        "expect": "結果なしの案内を表示する",
+        "test": "SEARCH-02",
+        "status": "pass",
+        "actual": "0件時の案内を表示",
+        "evidence": "evidence.json"
+      },
+      {
+        "id": "SEARCH-03",
+        "title": "無効な入力",
+        "expect": "空白だけのクエリを拒否する",
+        "test": "SEARCH-03",
+        "status": "pass",
+        "actual": "入力エラー",
+        "evidence": "evidence.json"
+      },
+      {
+        "id": "SEARCH-04",
+        "title": "ページ分割",
+        "expect": "隣接ページの結果が重複しない",
+        "test": "SEARCH-04",
+        "status": "pass",
+        "actual": "重複なし",
+        "evidence": "evidence.json"
+      },
+      {
+        "id": "SEARCH-05",
+        "title": "再試行",
+        "expect": "一時エラー後に同じ検索を再試行できる",
+        "test": "SEARCH-05",
+        "status": "pass",
+        "actual": "再試行で結果を取得",
+        "evidence": "evidence.json"
+      },
+      {
+        "id": "SEARCH-06",
+        "title": "並び順",
+        "expect": "結果をタイトルの昇順で返す",
+        "test": "SEARCH-06",
+        "status": "pass",
+        "actual": "タイトル昇順",
+        "evidence": "evidence.json"
+      }
+    ]
+  },
+  "adr": {
+    "id": "ADR-01",
+    "decision": "検索はDBだけで処理する",
+    "status": "missing",
+    "review_open": false,
+    "tracking_state": "missing",
+    "threshold_ms": 300,
+    "observations": [
+      {
+        "date": "2026-12-09",
+        "p95_ms": null,
+        "samples": null
+      },
+      {
+        "date": "2026-12-10",
+        "p95_ms": null,
+        "samples": null
+      },
+      {
+        "date": "2026-12-11",
+        "p95_ms": null,
+        "samples": null
+      }
+    ],
+    "evidence": "evidence.json"
+  },
+  "notification_candidates": []
+}
