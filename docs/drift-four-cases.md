@@ -26,7 +26,9 @@
 
 ![有効化後：対象タスクの監視中表示](four-case-evidence/four-task-enabled.jpg)
 
-![スケジュール詳細：日本標準時、毎回同じチャット](four-case-evidence/four-task-schedule.jpg)
+![設定画面の見出しと対象タスク名](four-case-evidence/four-task-title.jpg)
+
+![同じ設定画面の詳細：日本標準時、毎回同じチャット](four-case-evidence/four-task-schedule.jpg)
 
 ## 1–4. ケース別の実行と通知
 
@@ -38,7 +40,7 @@
 
 ![ケース1：実際のGitHub Actions画面](four-case-evidence/four-01-ci.jpg)
 
-![ケース1：ChatGPTに実際に届いた通知](four-case-evidence/four-01-notice.jpg)
+![ケース1：JackからChatGPTに実際に届いた通知](four-case-evidence/four-01-notice.jpg)
 
 ### 2. 仕様だけ変更
 
@@ -48,7 +50,7 @@
 
 ![ケース2：実際のGitHub Actions画面](four-case-evidence/four-02-ci.jpg)
 
-![ケース2：ChatGPTに実際に届いた通知](four-case-evidence/four-02-notice.jpg)
+![ケース2：JackからChatGPTに実際に届いた通知](four-case-evidence/four-02-notice.jpg)
 
 ### 3. コードと仕様を両方変更
 
@@ -68,7 +70,7 @@
 
 ![ケース4：実際のGitHub Actions画面](four-case-evidence/four-04-ci.jpg)
 
-![ケース4：ChatGPTに実際に届いた通知](four-case-evidence/four-04-notice.jpg)
+![ケース4：JackからChatGPTに実際に届いた通知](four-case-evidence/four-04-notice.jpg)
 
 
 ## 5. 試験用の変更を戻す
