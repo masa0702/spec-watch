@@ -1,0 +1,41 @@
+{
+  "version": "demo-1",
+  "requirements": [
+    {
+      "id": "SEARCH-01",
+      "title": "キーワード検索",
+      "expect": "タイトル内の語句に一致する結果のみ返す",
+      "test": "SEARCH-01"
+    },
+    {
+      "id": "SEARCH-02",
+      "title": "検索結果が0件",
+      "expect": "結果なしの案内を表示する",
+      "test": "SEARCH-02"
+    },
+    {
+      "id": "SEARCH-03",
+      "title": "無効な入力",
+      "expect": "空白だけのクエリを拒否する",
+      "test": "SEARCH-03"
+    },
+    {
+      "id": "SEARCH-04",
+      "title": "ページ分割",
+      "expect": "隣接ページの結果が重複しない",
+      "test": "SEARCH-04"
+    },
+    {
+      "id": "SEARCH-05",
+      "title": "再試行",
+      "expect": "一時エラー後に同じ検索を再試行できる",
+      "test": "SEARCH-05"
+    },
+    {
+      "id": "SEARCH-06",
+      "title": "並び順",
+      "expect": "結果をタイトルの昇順で返す",
+      "test": "SEARCH-06"
+    }
+  ]
+}

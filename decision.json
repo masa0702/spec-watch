@@ -1,0 +1,9 @@
+{
+  "id": "ADR-01",
+  "decision": "検索はDBだけで処理する",
+  "metric": "検索応答時間 p95",
+  "threshold_ms": 300,
+  "min_samples": 100,
+  "consecutive_days": 3,
+  "cohort": "demo-fixed-load-v1"
+}
