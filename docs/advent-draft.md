@@ -79,11 +79,21 @@ graph LR
 
 私が使ったタスク名は「Spec Watchの検証結果を確認」です。監視対象は `masa0702/spec-watch` の `dev` のみ。通常は日本時間で管理し、**1時間ごとに確認して、変化がなければ何も送らない**設定にしました。受け取り先は同じJackのチャットです。GitHubから読むだけで、Jackの監視タスクはリポジトリを書き換えたり、コードを修正したりしません。
 
-![ChatGPTのタスク編集画面と「Spec Watchの検証結果を確認」の名前](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-title.jpg)
+![設定前：対象タスクの停止中表示](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-paused.jpg)
 
-![タスク設定の詳細。日本標準時と毎回同じチャットで実行する設定](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-schedule.jpg)
+*図1：試験前は対象タスクを停止。先に通常通知と試験の通知が混ざらない状態を確認しました。*
 
-*タスクの名前とスケジュール詳細。実際の設定画面から、記事に必要な部分だけを切り出した。*
+![有効化後：対象タスクの監視中表示](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-enabled.jpg)
+
+*図2：試験用に同じタスクを有効化。「監視中」の表示を確認してから4ケースを順に実行しました。*
+
+![設定画面の見出しと対象タスク名](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-title.jpg)
+
+*図3：検証に使ったタスクは「Spec Watchの検証結果を確認」。各ケースで別のタスクを作ったわけではありません。*
+
+![同じ設定画面の詳細：日本標準時、毎回同じチャット](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-schedule.jpg)
+
+*図4：日本標準時と、毎回同じチャットで実行する設定が見える箇所です。1時間ごとの間隔は設定本文で補足しています。*
 
 指示本文には、頻度よりも**何を正しい証拠と見なすか**を詳しく書きました。私の設定を、リポジトリを変えて使う場合にも読める形にすると、次のようになります。
 
@@ -108,25 +118,53 @@ graph LR
 
 検索結果を降順で返すよう実装だけを変更し、期待値は昇順のままにしました。すると SEARCH-06 が不一致になりました。通知には、昇順なら最初に現れるはずの Amber atlas と、実際に先頭に来た Zebra atlas が並びます。ログ全体を開かなくても、何を直すべきか分かる形です。[Actions #18](https://github.com/masa0702/spec-watch/actions/runs/48591295714)
 
+![ケース1：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-01-ci.jpg)
+
+*図5：ケース1のActions #18。実行は成功していますが、それだけでは仕様一致を意味しません。*
+
+![ケース1：JackからChatGPTに実際に届いた通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-01-notice.jpg)
+
+*図6：ケース1で届いた通知。並び順の不一致で、期待値と実際の観測値を並べて確認できます。*
+
 ### 2. 仕様だけ（判定用期待値）：83.3%は同じでも、別のズレを拾えた
 
 コードには触れず、仕様JSONの判定用期待値を変更しました。並び順の期待値を降順に合わせると SEARCH-06 のズレは解消します。一方、0件時の案内の期待値を「なし」にすると、案内を表示する実装との差が SEARCH-02 に出ました。この試験で変えたのは機械判定用の期待値で、自然言語の仕様文ではありません。[Actions #19](https://github.com/masa0702/spec-watch/actions/runs/48591683165)
 
 進捗率だけを比較する監視なら、83.3%から動いていないので、この変化を見落とします。Spec Watchは仕様IDと期待値・観測値の組み合わせを見るため、別の問題として通知できました。
 
+![ケース2：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-02-ci.jpg)
+
+*図7：ケース2のActions #19。実装に触らなくても、判定用の期待値が変わったコミットを検証します。*
+
+![ケース2：JackからChatGPTに実際に届いた通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-02-notice.jpg)
+
+*図8：ケース2で届いた通知。83.3%はケース1と同じでも、今度は0件時の案内が「期待なし／観測あり」です。*
+
 ### 3. 両方変更：ファイルが変わっても、合っていれば通知しない
 
 実装と期待値を昇順に戻し、0件時の案内も実装と同じ「あり」に戻しました。コードも仕様ファイルも変わりましたが、6件すべて一致。通知は0件です。変更を知らせる仕組みではなく、変更のあとに残った新しい不一致を知らせる仕組みだからです。[Actions #20](https://github.com/masa0702/spec-watch/actions/runs/48592108545)
+
+![ケース3：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-03-ci.jpg)
+
+*図9：ケース3のActions #20。仕様と実装が揃い、判定は6件一致。通知は届かなかったため、通知画像はありません。*
 
 ### 4. 部分進捗：不一致と未検証を混ぜない
 
 SEARCH-02 の期待値を「案内なし」に変え、SEARCH-05 のテスト割り当てを外しました。4件一致、1件不一致、1件未検証で66.7%。通知が届いた理由は、新しい不一致が1件あったからです。テストがない SEARCH-05 は、分母には残りますが失敗としては数えません。[Actions #21](https://github.com/masa0702/spec-watch/actions/runs/48592434006)
 
-![66.7%のケースでJackから届いた通知。期待値は案内なし、観測値は案内あり](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg)
+![ケース4：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-ci.jpg)
 
-*実際に届いた通知。率が66.7%だったからではなく、機械判定用期待値「案内なし」に対し、実装で「あり」を観測したため届いた。*
+*図10：ケース4のActions #21。判定の内訳は4件一致、1件不一致、1件未検証。内訳は判定JSONで確認できます。*
+
+![ケース4：JackからChatGPTに実際に届いた通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg)
+
+*図11：ケース4で届いた通知。66.7%や未検証ではなく、0件時の案内に新しい不一致が出たことが理由です。*
 
 試験後は一時的な変更を元に戻し、復元後のActionsでも6件一致を確認しました。各回の実行画面、コード差分、判定JSON、通知の実画面は[4ケースの実地試験レポート](https://github.com/masa0702/spec-watch/blob/dev/docs/drift-four-cases.md)に残しています。
+
+![試験後：復元コミットのGitHub Actions成功画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-05-restored-ci.jpg)
+
+*図12：復元後のActions #22。一時的な変更を戻したコミットで検証し、判定JSONでも6件一致を確認しました。*
 
 ## 自分のリポジトリで試すなら
 
