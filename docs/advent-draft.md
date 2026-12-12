@@ -22,30 +22,47 @@ OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な�
 
 では、Dotは何を見て知らせるのか。まず、検証結果がGitHubに残り、必要なときだけチャットに届くまでの構成を見ていきます。
 
-## 構成図：GitHubで判定、ChatGPTで受け取る
+## 概念図：比べるのは「決めた動き」と「実際の動き」
+
+まず、何を比べ、誰が次の判断をするのかを整理します。ここでは使うサービスの名前はひとまず置いておきます。
 
 ```mermaid
 graph LR
-    subgraph Repo["GitHub · spec-watch / dev"]
-        Spec["仕様：仕様IDと期待値"]
+    Spec["仕様：こう動くはず"] --> Test["自動テストで照合"]
+    Actual["実装：実際にこう動いた"] --> Test
+    Test --> Result["判定：一致・不一致・未検証"]
+    Result --> New["前回と比べて新しい不一致だけ通知"]
+    New --> Human["人が仕様か実装かを見直す"]
+```
+
+自動で決めるのは、登録した期待値と実際の結果が合っているかまでです。ズレがあったときにどちらを直すかは、人が決めます。
+
+## 実際の構成図：GitHub Actionsで判定し、Dotが知らせる
+
+その役割を、今回の試作では次のように分けました。
+
+```mermaid
+graph LR
+    subgraph Repo["GitHub：spec-watch / dev"]
+        Spec["仕様JSON：仕様IDと期待値"]
         Code["実装：架空の検索機能"]
     end
     subgraph CI["GitHub Actions"]
         Test["同じコミットの仕様と実装を照合"]
         Evidence["判定JSON・ジョブログ"]
     end
-    subgraph Dot["ChatGPT · Jack"]
-        Check["定期確認：対象コミットと前回の判定を照合"]
-        Alert["新しい不一致だけチャットに通知"]
+    subgraph Dot["Dot（Jack）の定期タスク"]
+        Check["最新コミットの結果を取得し、前回と比較"]
     end
+    Chat["ChatGPTのチャット：通知の受け取り先"]
     Spec --> Test
     Code --> Test
     Test --> Evidence
-    Evidence -. 定期取得 .-> Check
-    Check --> Alert
+    Evidence -. "Jackが1時間ごとに確認" .-> Check
+    Check -->|"新しい不一致だけ"| Chat
 ```
 
-読み順は「GitHubにある仕様と実装 → GitHub Actionsで検証 → Jackが結果を定期確認 → 新しい不一致だけチャット」です。**GitHubがChatGPTへ直接通知を送っているわけではなく、JackがGitHub側の結果を取りに行きます。** 公開Webアプリや常設サーバーは作っていません。
+**結果を定期的に確認して知らせるのはDot（Jack）。知らせを受け取る場所がChatGPTのチャットです。** GitHubからChatGPTへ直接通知を送るのではなく、JackがGitHub側の結果を確認します。公開Webアプリや常設サーバーは作っていません。
 
 ## 試す前に用意したもの
 
