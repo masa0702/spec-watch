@@ -77,7 +77,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>判定データとテスト</strong>：仕様ID、期待値、観測値を返すテストを用意します。デモはPythonの標準ライブラリで動き、GitHub側はUbuntuのホスト runner で実行します。</p>
+<p><strong>判定データとテスト</strong>：仕様ID、期待値、観測値を返すテストを用意します。デモはPythonの標準ライブラリで動き、GitHub側はGitHubが提供するUbuntuランナー で実行します。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -189,7 +189,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>変更したもの</th><th>一致</th><th>不一致</th><th>未検証</th><th>確認済み仕様率</th><th>実際の通知</th></tr></thead><tbody><tr><td>コードだけ</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>仕様だけ</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>コードと仕様を揃えて変更</td><td>6</td><td>0</td><td>0</td><td>100%</td><td>0件</td></tr><tr><td>部分進捗のケース</td><td>4</td><td>1</td><td>1</td><td>66.7%</td><td>1件</td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>変更したもの</th><th>一致</th><th>不一致</th><th>未検証</th><th>確認済み仕様率</th><th>実際の通知</th></tr></thead><tbody><tr><td>コードだけ</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>仕様だけ（判定用期待値）</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>コードと仕様を揃えて変更</td><td>6</td><td>0</td><td>0</td><td>100%</td><td>0件</td></tr><tr><td>部分進捗のケース</td><td>4</td><td>1</td><td>1</td><td>66.7%</td><td>1件</td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:heading {"level":3} -->
@@ -201,7 +201,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">2. 仕様だけ：83.3%は同じでも、別のズレを拾えた</h3>
+<h3 class="wp-block-heading">2. 仕様だけ（判定用期待値）：83.3%は同じでも、別のズレを拾えた</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -229,7 +229,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:image -->
-<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg" alt="66.7%のケースでJackから届いた通知。期待値は案内なし、観測値は案内あり"/><figcaption class="wp-element-caption">実際に届いた通知。率が66.7%だったからではなく、仕様が「案内なし」を求めているのに実装で「あり」を観測したため届いた。</figcaption></figure>
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg" alt="66.7%のケースでJackから届いた通知。期待値は案内なし、観測値は案内あり"/><figcaption class="wp-element-caption">実際に届いた通知。率が66.7%だったからではなく、機械判定用期待値「案内なし」に対し、実装で「あり」を観測したため届いた。</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->
@@ -245,7 +245,31 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Dotに任せるのは最後です。比較対象を決めてから「変化なし」「同じズレの再確認」「別のズレ」「証拠がない」の順で、どこで黙るべきかを確かめます。この記事の試作では、成果物は7日保持で、最新コミットに対応する有効な証拠がないときは判定を出しません。<strong>通知がないことと、問題がないことは同じではありません。</strong> 実運用で監視自体の停止も知りたいなら、証拠不足の連絡は仕様差分とは別に設計するのがよさそうです。</p>
+<p>Dotに任せるのは最後です。比較対象を決めてから「変化なし」「同じズレの再確認」「別のズレ」「証拠がない」の順で、どこで黙るべきかを確かめます。この記事の試作では、成果物の保存期間は7日で、最新コミットに対応する有効な証拠がないときは判定を出しません。<strong>通知がないことと、問題がないことは同じではありません。</strong> 実運用で監視自体の停止も知りたいなら、証拠不足の連絡は仕様差分とは別に設計するのがよさそうです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">まず見比べたい2つの実行</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>自分で動かす前に、まず実地試験の2回分を見比べるだけでも仕組みが分かります。Actions #18と#19はどちらも成功し、確認済み仕様率も同じ83.3%です。違うのは、前者の判定JSONでは SEARCH-06 が、後者では SEARCH-02 が不一致になっていること。この2つを通知と照らし合わせると、監視しているのは率ではなく、どの仕様で何を期待し、何を観測したかだと分かります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">通知が来たら、仕様か実装かを決める</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>通知は修正の指示ではなく、見直す場所を示すものです。たとえば検索結果が昇順の仕様なのに降順を観測したら、仕様が正しければ実装を修正します。逆に、降順にすることが合意済みなら、人が理由を確認して仕様と期待値を更新します。どちらが正しいかはCIにもDotにも決めさせません。テストが足りず未検証なら、まず観測できるようにします。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">既存のCIを置き換えない</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>この試作は不一致を記録して通知するもので、マージを止める仕組みではありません。守るべき条件なのに壊れたままマージできてしまうのが困るなら、既存の必須テストを残します。反対に、移行中で不一致が一時的に残る項目なら、まずは通知で追う方が運用しやすい場面もあります。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
