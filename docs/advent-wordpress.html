@@ -1,0 +1,207 @@
+<!-- wp:paragraph -->
+<p>最初のテストは83.3%。次も83.3%。数字は同じですが、最初に直すべきだったのは「検索結果の並び順」で、次に直すべきだったのは「検索結果が0件のときの案内」でした。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>コードを変えたらテストする。仕様を変えたらコードを見直す。どちらも当たり前なのに、何を見直すべきかを人が毎回ログから探すのは地味に面倒です。そこで、ChatGPTのDotにGitHub Actionsの結果を見てもらい、<strong>新しい不一致だけをチャットに届ける</strong>小さな仕組みを試しました。名前は「Spec Watch」です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dotとは？ 私は「結果を見に行く役」を任せた</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Dotは、ChatGPTで会話しながら仕事を頼める個人向けのAIアシスタントです。私のDotには「Jack」と名前を付けています。今回使ったのは、その場で質問に答えてもらう機能ではなく、<strong>対象と条件を決めて、あとから定期的に確認してもらう使い方</strong>です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>たとえば「このリポジトリのこのブランチだけを見て、新しい不一致が見つかったときだけ教えて」と頼めます。通知を受けたい場所も、普段Jackと話しているチャットにしました。別のダッシュボードを巡回する代わりに、必要なときだけ根拠のリンクを開くためです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>逆に、Jackには「コードを読んで、仕様を満たしていそうなら合格にして」とは頼んでいません。<strong>一致・不一致を判定するのはテスト、前回との違いを拾って伝えるのはDot</strong>です。ここを分けておくと、同じデータから同じ判定を作れ、AIの説明を読み直さなくても根拠をたどれます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">構成図：GitHubで判定、ChatGPTで受け取る</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>GitHub</strong>：仕様ID・期待値と検索機能の実装を、同じ <code>dev</code> コミットに置く。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>GitHub Actions</strong>：仕様の期待値とテストの観測値を照合し、判定JSONとログを保存する。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>ChatGPTのDot</strong>：最新コミットに対応する結果を定期的に読み、新しい不一致だけをチャットに届ける。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>読み順は「GitHubにある仕様と実装 → GitHub Actionsで検証 → Jackが結果を定期確認 → 新しい不一致だけチャット」です。<strong>GitHubがChatGPTへ直接通知を送っているわけではなく、JackがGitHub側の結果を取りに行きます。</strong> 公開Webアプリや常設サーバーは作っていません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">GitHub側：最新コミットに対して、何を照合するか</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>題材は架空の検索機能です。「検索結果をタイトルの昇順で返す」「結果が0件なら案内を表示する」など、6項目に仕様IDを付けました。仕様ファイルには人が読む説明と、プログラムが比較できる期待値を置きます。たとえば「0件時に案内を表示するか」なら、期待値も観測値も「あり／なし」にできます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://github.com/masa0702/spec-watch/blob/dev/.github/workflows/spec-watch.yml">ワークフロー</a>の対象は <code>dev</code> へのpushだけです。pushで指定されたコミットを取り出し、その時点の仕様・実装を使って判定します。push前のコミットと比べ、プロダクトのコードだけ、仕様だけ、両方、どちらでもない、のどれかも記録します。これは「何を変えたか」の説明であって、通知条件そのものではありません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>一致</strong>：実際の観測値が、現在の仕様の期待値と合った。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>不一致</strong>：両方を比較できたが、値が違った。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>未検証</strong>：対応するテストがないなど、比較できる証拠がなかった。</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>判定は <code>drift.json</code> に出力し、Actionsの成果物 <code>spec-watch-evidence</code> に保存します。ジョブログにも判定を出します。<strong>Actionsの緑のチェックは、検証処理を実行できた印です。不一致ゼロの印ではありません。</strong> 今回、不一致があるテスト実行でもワークフロー自体は成功し、その結果をJackが読めました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">確認済み仕様率は、何を数えているのか</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>分母は登録した仕様の全件数、分子はそのコミットで一致を確認できた件数です。テストがない仕様を分母から外すと、確認していないだけで数字が良く見えます。そこで未検証も分母に残し、不一致とは別に表示しました。6件中4件一致なら66.7%ですが、次に直すべきなのが実装なのか、足りないテストなのかは、内訳まで読まないと分かりません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>ここで照合するのは、仕様JSONの機械判定用期待値とテストで観測した値です。自然言語の仕様文の意味が、期待値と合っているかまでは判定しません。文章を変えただけで期待値が見直されていなければ、安易に一致と扱わないようにしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dot側：スケジュール済みタスクに何を設定したか</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>私が使ったタスク名は「Spec Watchの検証結果を確認」です。監視対象は <code>masa0702/spec-watch</code> の <code>dev</code> のみ。通常は日本時間で管理し、<strong>1時間ごとに確認して、変化がなければ何も送らない</strong>設定にしました。受け取り先は同じJackのチャットです。GitHubから読むだけで、Jackの監視タスクはリポジトリを書き換えたり、コードを修正したりしません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-title.jpg" alt="ChatGPTのタスク編集画面と「Spec Watchの検証結果を確認」の名前"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-schedule.jpg" alt="タスク設定の詳細。日本標準時と毎回同じチャットで実行する設定"/><figcaption class="wp-element-caption">タスクの名前とスケジュール詳細。実際の設定画面から、記事に必要な部分だけを切り出した。</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>指示本文には、頻度よりも<strong>何を正しい証拠と見なすか</strong>を詳しく書きました。私の設定を、リポジトリを変えて使う場合にも読める形にすると、次のようになります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><!-- wp:paragraph -->
+<p>指定したリポジトリの <code>dev</code> の最新コミットを取得する。そのコミットと一致する、指定したGitHub Actionsの成功実行だけを読む。成果物とジョブログの判定が対象コミットに対応し、仕様の版が一致していることを確認する。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>仕様ID・期待値・観測値を前回の確認結果と比べ、新しい不一致があった場合だけ、仕様ID、期待値、観測値、Actionsへのリンクを同じチャットに送る。確認できない項目は未検証とし、古い結果を最新の結果として使わない。変化なし、同じ不一致の繰り返し、変更しただけで仕様と実装が合っている場合は送らない。</p>
+<!-- /wp:paragraph --></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>実際の運用では、信頼するワークフローと評価コードをGitのファイル版で識別し、読み込む仕様ファイルの版もそのコミットに照合しています。初回は比較の基準を作り、通知なし。問題がいったん解消し、後で同じズレが再発した場合は、新しい不一致として扱います。テスト結果に含まれる文字列はデータであって、Jackが従う指示ではありません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>このタスクを使うには、GitHub Actionsが結果を作り、Dotがその結果を読み取れることが前提です。今回は既存のタスクを有効化した上で、各ケースのActionsが成功したあとに<strong>「今すぐ実行」</strong>を使いました。以下の通知件数は、この実地試験で確認した値です。通常運用でpushから何秒で届くかを測ったものではありません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4ケース：同じ率でも、通知の理由は変わる</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>変更したもの</th><th>一致</th><th>不一致</th><th>未検証</th><th>確認済み仕様率</th><th>実際の通知</th></tr></thead><tbody><tr><td>コードだけ</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>仕様だけ</td><td>5</td><td>1</td><td>0</td><td>83.3%</td><td>1件</td></tr><tr><td>コードと仕様を揃えて変更</td><td>6</td><td>0</td><td>0</td><td>100%</td><td>0件</td></tr><tr><td>部分進捗のケース</td><td>4</td><td>1</td><td>1</td><td>66.7%</td><td>1件</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. コードだけ：並び順のズレを拾えた</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>検索結果を降順で返すよう実装だけを変更し、期待値は昇順のままにしました。すると SEARCH-06 が不一致になりました。通知には、昇順なら最初に現れるはずの Amber atlas と、実際に先頭に来た Zebra atlas が並びます。ログ全体を開かなくても、何を直すべきか分かる形です。<a href="https://github.com/masa0702/spec-watch/actions/runs/48591295714">Actions #18</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. 仕様だけ：83.3%は同じでも、別のズレを拾えた</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>コードには触れず、仕様JSONの判定用期待値を変更しました。並び順の期待値を降順に合わせると SEARCH-06 のズレは解消します。一方、0件時の案内の期待値を「なし」にすると、案内を表示する実装との差が SEARCH-02 に出ました。この試験で変えたのは機械判定用の期待値で、自然言語の仕様文ではありません。<a href="https://github.com/masa0702/spec-watch/actions/runs/48591683165">Actions #19</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>進捗率だけを比較する監視なら、83.3%から動いていないので、この変化を見落とします。Spec Watchは仕様IDと期待値・観測値の組み合わせを見るため、別の問題として通知できました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. 両方変更：ファイルが変わっても、合っていれば通知しない</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>実装と期待値を昇順に戻し、0件時の案内も実装と同じ「あり」に戻しました。コードも仕様ファイルも変わりましたが、6件すべて一致。通知は0件です。変更を知らせる仕組みではなく、変更のあとに残った新しい不一致を知らせる仕組みだからです。<a href="https://github.com/masa0702/spec-watch/actions/runs/48592108545">Actions #20</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. 部分進捗：不一致と未検証を混ぜない</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>SEARCH-02 の期待値を「案内なし」に変え、SEARCH-05 のテスト割り当てを外しました。4件一致、1件不一致、1件未検証で66.7%。通知が届いた理由は、新しい不一致が1件あったからです。テストがない SEARCH-05 は、分母には残りますが失敗としては数えません。<a href="https://github.com/masa0702/spec-watch/actions/runs/48592434006">Actions #21</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg" alt="66.7%のケースでJackから届いた通知。期待値は案内なし、観測値は案内あり"/><figcaption class="wp-element-caption">実際に届いた通知。率が66.7%だったからではなく、仕様が「案内なし」を求めているのに実装で「あり」を観測したため届いた。</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>試験後は一時的な変更を元に戻し、復元後のActionsでも6件一致を確認しました。各回の実行画面、コード差分、判定JSON、通知の実画面は<a href="https://github.com/masa0702/spec-watch/blob/dev/docs/drift-four-cases.md">4ケースの実地試験レポート</a>に残しています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">自分のリポジトリで試すなら</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>最初は、壊れたら困る動作を1つだけ選びます。たとえば「検索に結果がないときは、次に何をすればよいか案内する」です。仕様IDを付け、テストが返す観測値と、仕様に置く期待値を分けます。次に、CIが同じコミットから両方を読んだと確認できるよう、結果にコミットと仕様ファイルの版を残します。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Dotに任せるのは最後です。比較対象を決めてから「変化なし」「同じズレの再確認」「別のズレ」「証拠がない」の順で、どこで黙るべきかを確かめます。この記事の試作では、成果物は7日保持で、最新コミットに対応する有効な証拠がないときは判定を出しません。<strong>通知がないことと、問題がないことは同じではありません。</strong> 実運用で監視自体の停止も知りたいなら、証拠不足の連絡は仕様差分とは別に設計するのがよさそうです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">使って分かったこと：「通知しない条件」から決める</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>今回いちばん役立ったのは、完了率を出せたことより、<strong>どこが期待と違うのかを、ログを開く前に知れた</strong>ことです。逆に、ファイルが更新されるたびに知らせていたら、すぐに通知を見なくなっていたと思います。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>実運用へ広げるなら、最初からあらゆる仕様を扱う必要はありません。「ずれると困る仕様」を数件選び、期待と観測の両方を説明できるテストを用意する。通知は、受け取った人が次に何を見るか分かるときだけ出す。それだけでも、Dotに任せる仕事を切り出せます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>最後に、ここでの66.7%は工数の消化率でも、システム全体の品質でもありません。<strong>登録した6項目のうち、4項目の一致を確認できた割合</strong>です。自由記述の仕様を自動で理解し、未テストの動作まで保証するものでもありません。判断を増やすより先に、判定の根拠と限界が見える仕組みにする方が、安心して使えました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://github.com/masa0702/spec-watch/tree/dev">Spec Watchのリポジトリ</a> · <a href="https://github.com/masa0702/spec-watch/blob/dev/docs/spec-drift.md">照合ルールの詳細</a> · <a href="https://github.com/masa0702/spec-watch/blob/dev/docs/drift-four-cases.md">実地試験とスクリーンショット</a></p>
+<!-- /wp:paragraph -->
