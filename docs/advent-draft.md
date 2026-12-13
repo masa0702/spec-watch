@@ -20,21 +20,13 @@ Dotは、ChatGPTで会話しながら仕事を頼める個人向けのAIアシ�
 
 OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な仕事を任せられるアシスタントとして紹介しています。[OpenAI「Bringing dots to more people in ChatGPT」](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)と[OpenAI Help Center「dot スタートガイド」](https://help.openai.com/ja-jp/articles/20001530-getting-started-with-your-dot)では、必要なアプリを接続し、あとで実行する仕事を設定して、ChatGPTの「スケジュール済み」から管理する流れが案内されています。使える機能や接続先は、利用するアカウントや組織の設定で確認してください。
 
-では、Dotは何を見て知らせるのか。まず、検証結果がGitHubに残り、必要なときだけチャットに届くまでの構成を見ていきます。
+今回、自動テストで比べたのは、仕様で決めた動きと実装を動かして得た結果です。一致しているかまでは自動で判定しますが、食い違ったときに仕様と実装のどちらを直すかは、人が決めます。
 
-## 概念図：比べるのは「決めた動き」と「実際の動き」
+![仕様と実装を自動テストで照合し、新しい不一致を知らせる流れ](./spec-watch-concept.png)
 
-まず、何を比べ、誰が次の判断をするのかを整理します。ここでは使うサービスの名前はひとまず置いておきます。
+この流れを試作するにあたり、照合はGitHub Actionsに任せました。ドットはそこで残った結果を定期的に確認し、前回にはなかった不一致だけをチャットに届けます。
 
-![概念図：仕様と実装を自動テストで照合し、新しい不一致を知らせる流れ](./spec-watch-concept.png)
-
-自動で決めるのは、登録した期待値と実際の結果が合っているかまでです。ズレがあったときにどちらを直すかは、人が決めます。
-
-## 実際の構成図：GitHub Actionsで判定し、Dotが知らせる
-
-その役割を、今回の試作では次のように分けました。
-
-![構成図：GitHub Actionsで照合し、ドットが結果を確認してChatGPTのチャットに通知](./spec-watch-architecture.png)
+![GitHub Actionsが照合し、ドットが新しい不一致をChatGPTのチャットに通知する流れ](./spec-watch-architecture.png)
 
 **結果を定期的に確認して知らせるのはドット。知らせを受け取る場所がChatGPTのチャットです。** GitHubからChatGPTへ直接通知を送るのではなく、ドットがGitHub側の結果を確認します。公開Webアプリや常設サーバーは作っていません。
 
