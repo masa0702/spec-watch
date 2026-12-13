@@ -22,13 +22,9 @@
 3. 対象をこのリポジトリの `dev` に絞り、GitHub Actionsの対象SHA、成功ジョブ、成果物と仕様の版を照合。前回から新しい不一致があるときだけ同じチャットに通知する設定です。通常は1時間ごとの条件付き確認、日本時間で管理しています。
 4. タスクをオンにし、設定値と画面の稼働表示を確認。試験中は1時間待たず、各Actions成功後に既存タスクを「今すぐ実行」しました。通常スケジュールは変更していません。
 
-![設定前：対象タスクの停止中表示](four-case-evidence/four-task-paused.jpg)
+![検証に使用したSpec Watchタスクの設定画面](spec-watch-task-settings.png)
 
-![有効化後：対象タスクの監視中表示](four-case-evidence/four-task-enabled.jpg)
-
-![設定画面の見出しと対象タスク名](four-case-evidence/four-task-title.jpg)
-
-![同じ設定画面の詳細：日本標準時、毎回同じチャット](four-case-evidence/four-task-schedule.jpg)
+掲載画像はタスクの現在の設定画面です。試験時の停止・有効化の手順は上記に記録しています。
 
 ## 1–4. ケース別の実行と通知
 
