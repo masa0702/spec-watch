@@ -63,6 +63,29 @@ graph LR
 - **設計判断**：架空の計測値を使い、1日100件以上の観測がある日で p95 応答時間が300msを3日連続で超えたら、見直し候補にします。
 - **自動化の範囲**：`dev` への push で GitHub Actions がテストとレポート生成を行います。Jackによる定期確認と差分通知を試作し、即時実行で通知1件・再確認0件を検証しました。定期確認は有効です。実サービスや本番データは扱いません。
 
+## ディレクトリ構成
+
+```text
+.
+├── .github/workflows/
+│   └── spec-watch.yml          # dev の push で検証し、結果を保存
+├── docs/
+│   ├── advent-draft.md         # アドベントカレンダーの記事原稿
+│   ├── spec-drift.md           # 仕様と実装を照合するルール
+│   ├── drift-four-cases.md     # 4ケースの実地試験レポート
+│   ├── four-case-evidence/      # 実地試験の画像・判定JSON・差分
+│   ├── drift-screenshots/      # 照合の導入時に記録した画像・判定JSON
+│   ├── retest-evidence/        # 旧試験の判定JSON・差分
+│   └── retest-screenshots/     # 旧試験の画面記録
+├── specification.json         # 検証する仕様と期待値
+├── demo_app.py                 # 検証対象の架空の検索機能
+├── spec_drift.py               # 仕様と観測結果の照合
+├── spec_watch.py               # 静的デモの生成
+└── test_spec*.py               # 単体テスト
+```
+
+記事の図と設定画面の画像は `docs/` 直下にあります。`build/` は実行時に生成される出力先で、Gitには含めていません。
+
 ## ローカルで再現する
 
 Python 3.10以上。追加パッケージは不要です。変更のない `dev` のチェックアウトで実行します。
