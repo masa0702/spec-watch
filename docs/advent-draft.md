@@ -70,21 +70,9 @@ OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な�
 
 私が使ったタスク名は「Spec Watchの検証結果を確認」です。監視対象は `masa0702/spec-watch` の `dev` のみ。通常は日本時間で管理し、**1時間ごとに確認して、変化がなければ何も送らない**設定にしました。受け取り先は同じドットとのチャットです。GitHubから読むだけで、ドットの監視タスクはリポジトリを書き換えたり、コードを修正したりしません。
 
-![設定前：対象タスクの停止中表示](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-paused.jpg)
+![Spec Watchの定期タスクの編集画面](./spec-watch-task-settings.png)
 
-*図1：試験前は対象タスクを停止。先に通常通知と試験の通知が混ざらない状態を確認しました。*
-
-![有効化後：対象タスクの監視中表示](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-enabled.jpg)
-
-*図2：試験用に同じタスクを有効化。「監視中」の表示を確認してから4ケースを順に実行しました。*
-
-![設定画面の見出しと対象タスク名](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-title.jpg)
-
-*図3：検証に使ったタスクは「Spec Watchの検証結果を確認」。各ケースで別のタスクを作ったわけではありません。*
-
-![同じ設定画面の詳細：日本標準時、毎回同じチャット](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-task-schedule.jpg)
-
-*図4：日本標準時と、毎回同じチャットで実行する設定が見える箇所です。1時間ごとの間隔は設定本文で補足しています。*
+*図1：検証に使ったタスクの編集画面。監視対象と確認条件に加え、日本標準時と、毎回同じチャットを使う設定が見えます。*
 
 指示本文には、頻度よりも**何を正しい証拠と見なすか**を詳しく書きました。私の設定を、リポジトリを変えて使う場合にも読める形にすると、次のようになります。
 
@@ -111,11 +99,11 @@ OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な�
 
 ![ケース1：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-01-ci.jpg)
 
-*図5：ケース1のActions #18。実行は成功していますが、それだけでは仕様一致を意味しません。*
+*図2：ケース1のActions #18。実行は成功していますが、それだけでは仕様一致を意味しません。*
 
 ![ケース1：ドットがChatGPTのチャットに送った実際の通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-01-notice.jpg)
 
-*図6：ケース1で届いた通知。並び順の不一致で、期待値と実際の観測値を並べて確認できます。*
+*図3：ケース1で届いた通知。並び順の不一致で、期待値と実際の観測値を並べて確認できます。*
 
 ### 2. 仕様だけ（判定用期待値）：一致は同じ5件でも、別のズレを拾えた
 
@@ -125,11 +113,11 @@ OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な�
 
 ![ケース2：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-02-ci.jpg)
 
-*図7：ケース2のActions #19。実装に触らなくても、判定用の期待値が変わったコミットを検証します。*
+*図4：ケース2のActions #19。実装に触らなくても、判定用の期待値が変わったコミットを検証します。*
 
 ![ケース2：ドットからChatGPTに実際に届いた通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-02-notice.jpg)
 
-*図8：ケース2で届いた通知。ケース1と同じ5件一致でも、今度は0件時の案内が「期待なし／観測あり」です。*
+*図5：ケース2で届いた通知。ケース1と同じ5件一致でも、今度は0件時の案内が「期待なし／観測あり」です。*
 
 ### 3. 両方変更：ファイルが変わっても、合っていれば通知しない
 
@@ -137,7 +125,7 @@ OpenAIは、Dotをその場の質問に答えるだけでなく、継続的な�
 
 ![ケース3：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-03-ci.jpg)
 
-*図9：ケース3のActions #20。仕様と実装が揃い、判定は6件一致。通知は届かなかったため、通知画像はありません。*
+*図6：ケース3のActions #20。仕様と実装が揃い、判定は6件一致。通知は届かなかったため、通知画像はありません。*
 
 ### 4. 部分進捗：不一致と未検証を混ぜない
 
@@ -145,17 +133,17 @@ SEARCH-02 の期待値を「案内なし」に変え、SEARCH-05 のテスト割
 
 ![ケース4：実際のGitHub Actions画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-ci.jpg)
 
-*図10：ケース4のActions #21。判定の内訳は4件一致、1件不一致、1件未検証。内訳は判定JSONで確認できます。*
+*図7：ケース4のActions #21。判定の内訳は4件一致、1件不一致、1件未検証。内訳は判定JSONで確認できます。*
 
 ![ケース4：ドットからChatGPTに実際に届いた通知](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-04-notice.jpg)
 
-*図11：ケース4で届いた通知。割合の低下や未検証ではなく、0件時の案内に新しい不一致が出たことが理由です。*
+*図8：ケース4で届いた通知。割合の低下や未検証ではなく、0件時の案内に新しい不一致が出たことが理由です。*
 
 試験後は一時的な変更を元に戻し、復元後のActionsでも6件一致を確認しました。各回の実行画面、コード差分、判定JSON、通知の実画面はリポジトリ内の実地試験レポートに残しています。
 
 ![試験後：復元コミットのGitHub Actions成功画面](https://raw.githubusercontent.com/masa0702/spec-watch/3e15d32904f6fe4defd69460c276ee618317905e/docs/four-case-evidence/four-05-restored-ci.jpg)
 
-*図12：復元後のActions #22。一時的な変更を戻したコミットで検証し、判定JSONでも6件一致を確認しました。*
+*図9：復元後のActions #22。一時的な変更を戻したコミットで検証し、判定JSONでも6件一致を確認しました。*
 
 ## 使って分かったこと：「通知しない条件」から決める
 
