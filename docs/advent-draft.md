@@ -12,11 +12,17 @@
 
 dotは、ChatGPTで会話しながら仕事を頼める個人向けのAIアシスタントです。今回使ったのは、その場で質問に答えてもらう機能ではなく、**対象と条件を決めて、あとから定期的に確認してもらう使い方**です。
 
+[OpenAI Help Centerのdotスタートガイド「Scheduled tasks」](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot#scheduled-tasks)には、定期チェックの依頼と、会話で結果を受け取る仕組みが説明されています。
+
+> Ask your dot to set a reminder or run a recurring check.
+>
+> […]
+>
+> Scheduled runs and proactive updates appear in the conversation.
+
 たとえば「このリポジトリのこのブランチだけを見て、新しい不一致が見つかったときだけ教えて」と頼めます。通知を受けたい場所も、普段dotと話しているチャットにしました。別のダッシュボードを巡回する代わりに、必要なときだけ根拠のリンクを開くためです。
 
 逆に、dotには「コードを読んで、仕様を満たしていそうなら合格にして」とは頼んでいません。**一致・不一致を判定するのはテスト、前回との違いを拾って伝えるのはdot**です。ここを分けておくと、同じデータから同じ判定を作れ、AIの説明を読み直さなくても根拠をたどれます。
-
-OpenAIは、dotをその場の質問に答えるだけでなく、継続的な仕事を任せられるアシスタントとして紹介しています。[OpenAI「Bringing dots to more people in ChatGPT」](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)と[OpenAI Help Center「dot スタートガイド」](https://help.openai.com/ja-jp/articles/20001530-getting-started-with-your-dot)では、必要なアプリを接続し、あとで実行する仕事を設定して、ChatGPTの「スケジュール済み」から管理する流れが案内されています。使える機能や接続先は、利用するアカウントや組織の設定で確認してください。
 
 今回、自動テストで比べたのは、仕様で決めた動きと実装を動かして得た結果です。一致しているかまでは自動で判定しますが、食い違ったときに仕様と実装のどちらを直すかは、人が決めます。
 
@@ -79,6 +85,10 @@ OpenAIは、dotをその場の質問に答えるだけでなく、継続的な�
 > 指定したリポジトリの `dev` の最新コミットを取得する。そのコミットと一致する、指定したGitHub Actionsの成功実行だけを読む。成果物とジョブログの判定が対象コミットに対応し、仕様の版が一致していることを確認する。
 >
 > 今回確認した不一致を、まだ解消していない不一致の記録と比べる。新しい不一致があった場合だけ、仕様ID、期待値、観測値、Actionsへのリンクを同じチャットに送る。最新コミットの有効な証拠を取得できない回は判定せず、古い結果で補わない。変化なし、同じ不一致の繰り返し、変更しただけで仕様と実装が合っている場合は送らない。
+
+[OpenAI Help Center「Scheduled tasks in ChatGPT」](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)では、スケジュール済みタスクが過去の実行情報を使えると説明しています。
+
+> They can use information from previous runs and stop when a defined end condition is met.
 
 定期的に確認する仕組みには、dotのスケジュール済みタスクを使っています。GitHub Actionsの結果をどう確かめ、何を通知するかは、今回の試作用に決めたルールです。検証結果そのものはGitHub側に残し、比較用には、最後に確認したコミットと未解消の不一致を記録した小さなJSONを、dotが次回も参照できる非公開の場所に保持します。リポジトリには書き戻しません。
 
